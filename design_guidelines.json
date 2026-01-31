@@ -1,0 +1,164 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "EthicalTwins",
+      "persona": "The Digital Clean Room",
+      "metaphor": "Precision Instrument",
+      "principles": [
+        "Sterile but not cold",
+        "Data over decoration",
+        "Predictive feedback",
+        "Tactile precision"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed text-slate-600",
+        "caption": "text-sm text-slate-500 uppercase tracking-wider"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#0066FF",
+          "foreground": "#FFFFFF",
+          "hover": "#0052CC",
+          "description": "Electric Medical Blue - Use for primary actions and key data points"
+        },
+        "secondary": {
+          "DEFAULT": "#E0F2FE",
+          "foreground": "#0284C7",
+          "description": "Pale Cyan - Use for active states and subtle highlights"
+        },
+        "background": {
+          "DEFAULT": "#F8FAFC",
+          "paper": "#FFFFFF",
+          "subtle": "#F1F5F9"
+        },
+        "text": {
+          "primary": "#0F172A",
+          "secondary": "#64748B",
+          "muted": "#94A3B8"
+        },
+        "status": {
+          "success": "#10B981",
+          "warning": "#F59E0B",
+          "error": "#EF4444",
+          "info": "#3B82F6"
+        }
+      },
+      "usage_rules": [
+        "Never use gradients for backgrounds, only for subtle button states or active borders",
+        "Background must be #F8FAFC (Slate 50) to reduce eye strain, not pure white",
+        "Cards must be #FFFFFF with a subtle border #E2E8F0",
+        "Text must never be pure black (#000000). Use Slate-900 (#0F172A)"
+      ]
+    },
+    "layout": {
+      "grid_system": "Bento Grid (Asymmetric)",
+      "spacing": {
+        "container_padding": "p-6 md:p-12",
+        "section_gap": "gap-8",
+        "component_gap": "gap-4"
+      },
+      "containers": {
+        "card": "bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-200",
+        "panel": "bg-slate-50/50 backdrop-blur-xl border-l border-slate-200"
+      }
+    },
+    "visual_enhancers": {
+      "radius": "rounded-lg",
+      "shadows": {
+        "card": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "float": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)"
+      },
+      "borders": "border border-slate-200",
+      "glassmorphism": "bg-white/80 backdrop-blur-md border-b border-slate-200/50"
+    },
+    "motion": {
+      "hover": "transform hover:-translate-y-0.5 transition-all duration-200 ease-out",
+      "click": "active:scale-95 transition-transform duration-75",
+      "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500"
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "hero_background",
+        "url": "https://images.unsplash.com/photo-1669344319065-61282714d7ce?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Modern, clean pharmaceutical laboratory with blue accents. Use as hero background with overlay.",
+        "placement": "Landing Page Hero Section"
+      },
+      {
+        "category": "action_shot",
+        "url": "https://images.unsplash.com/photo-1767788215225-40ccf2a747b5?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Gloved hand holding test tube. Represents precision and testing.",
+        "placement": "Analysis Loading State or Feature Section"
+      },
+      {
+        "category": "context_shot",
+        "url": "https://images.unsplash.com/photo-1580281657527-47f249e8f4df?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Pharmacist selecting drug. Represents the user persona.",
+        "placement": "About Section or Sidebar"
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px for elegance, 2px for active states"
+    }
+  },
+  "components": {
+    "AnalysisForm": {
+      "path": "/app/frontend/src/components/AnalysisForm.js",
+      "type": "Focus Card",
+      "instructions": "Center-aligned, multi-step feel but on one page. Large inputs. Use 'Select' for disease condition. Real-time validation."
+    },
+    "ResultDashboard": {
+      "path": "/app/frontend/src/components/ResultDashboard.js",
+      "type": "Data Grid",
+      "instructions": "Split view: Left side summary (Suitability Score), Right side detailed reasoning. Use color-coded badges for 'Suitable' (Green) vs 'Not Suitable' (Red)."
+    },
+    "HistoryPanel": {
+      "path": "/app/frontend/src/components/HistoryPanel.js",
+      "type": "Sidebar List",
+      "instructions": "Collapsible right sidebar. List of past analyses with quick-view summary. Filter by disease type."
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Ensure Tailwind config uses the 'slate' scale for neutrals and the specified 'primary' blue.",
+    "2. LAYOUT: Implement a 'Shell' layout with a fixed sidebar (or top nav) and a scrollable main content area.",
+    "3. INTERACTION: The 'Analyze' button must trigger a loading state that feels like a 'computation' (e.g., progress bar, scanning animation) before showing results.",
+    "4. AI INTEGRATION: Mock the AI response if the API key is missing, but structure the code to accept the 'Emergent LLM Key'. The response must be structured: { suitability: boolean, score: number, reasoning: string[], warnings: string[] }.",
+    "5. HISTORY: Use local storage to persist the last 100 analyses for the demo.",
+    "6. ACCESSIBILITY: Ensure all form inputs have associated labels and high-contrast focus states."
+  ],
+  "universal_guidelines": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use sonner for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
