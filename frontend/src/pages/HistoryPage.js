@@ -196,7 +196,7 @@ export default function HistoryPage() {
                     </div>
                     <h3 className="text-lg font-semibold text-slate-900 mb-2">Select an Analysis</h3>
                     <p className="text-slate-500 text-center max-w-sm">
-                      Click on an analysis from the list to view its details
+                      Click on an analysis from the list to view details
                     </p>
                   </CardContent>
                 </Card>
